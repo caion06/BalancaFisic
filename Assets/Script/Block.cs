@@ -69,15 +69,13 @@ public class Block : MonoBehaviour
 
     [Header("Configuração de Encaixe por Overlap")]
     [SerializeField] private string destinationTag = "FT";
-    [SerializeField] private LayerMask mascaraAlvo; // Arraste a Layer dos slots FT aqui
+    [SerializeField] private LayerMask mascaraAlvo;
 
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
-        if (rb == null) Debug.LogError("Falta o Rigidbody2D neste bloco!", this);
 
         col2D = GetComponent<Collider2D>();
-        if (col2D == null) Debug.LogError("Falta o Collider2D neste bloco!", this);
     }
 
     private void Update()
@@ -116,14 +114,6 @@ public class Block : MonoBehaviour
         isDragging = true;
         ultimaPosicaoValida = transform.position;
 
-        if (rb != null)
-        {
-            rb.simulated = true;
-            rb.linearVelocity = Vector2.zero;
-            rb.angularVelocity = 0f;
-            rb.gravityScale = 0;
-        }
-
         offset = transform.position - mousePos;
     }
 
@@ -131,20 +121,11 @@ public class Block : MonoBehaviour
     {
         isDragging = false;
 
-        if (rb != null)
-        {
-            rb.gravityScale = 1;
-        }
-
-        // Opcional: desativa temporariamente o colisor do bloco para o Overlap não pegar nele mesmo
-        if (col2D != null)
-        {
-            col2D.enabled = false;
-        }
+        col2D.enabled = false;
 
         Vector2 dropPosition = transform.position;
 
-        // Usa o OverlapPoint filtrando pela LayerMask dos alvos
+        //OverlapPoint filtrando pela LayerMask dos alvos
         Collider2D hitCollider = Physics2D.OverlapPoint(dropPosition, mascaraAlvo);
 
         bool encaixou = false;
@@ -155,22 +136,19 @@ public class Block : MonoBehaviour
 
             if (hitCollider.CompareTag(destinationTag))
             {
-                // Encaixa na posição exata do slot FT
+                //Encaixa na posição exata do slot FT
                 transform.position = hitCollider.transform.position + new Vector3(0, 0, -0.01f);
                 encaixou = true;
             }
         }
 
-        // Se não encaixou em nenhum FT válido, volta para a última posição onde passou
+        //Se não encaixou em nenhum FT válido, volta para a última posição onde passou
         if (!encaixou)
         {
             transform.position = ultimaPosicaoValida;
         }
 
-        if (col2D != null)
-        {
-            col2D.enabled = true;
-        }
+        col2D.enabled = true;
 
         if (rb != null)
         {
@@ -183,11 +161,7 @@ public class Block : MonoBehaviour
     private Vector3 MouseWorldPosition()
     {
         Vector2 screenPos = Pointer.current.position.ReadValue();
-        Vector3 mouseScreenPos = new Vector3(
-            screenPos.x,
-            screenPos.y,
-            -Camera.main.transform.position.z + transform.position.z
-        );
+        Vector3 mouseScreenPos = new Vector3(screenPos.x, screenPos.y, -Camera.main.transform.position.z + transform.position.z);
 
         return Camera.main.ScreenToWorldPoint(mouseScreenPos);
     }
