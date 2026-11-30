@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 1037241468253475981}
   - component: {fileID: 2255234431426974065}
   - component: {fileID: 7242040363264257206}
+  - component: {fileID: 5436798196868356199}
   m_Layer: 0
   m_Name: Block_20kg
   m_TagString: Untagged
@@ -166,3 +167,19 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 0
+--- !u!114 &5436798196868356199
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 435353392581700500}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4be712a7d8bb954458056a5d83eca8ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Block
+  destinationTag: FT
+  mascaraAlvo:
+    serializedVersion: 2
+    m_Bits: 66
